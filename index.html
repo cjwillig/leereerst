@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f2">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Leer eerst">
+    <title>Leer eerst — schermtijd verdienen</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Leer eerst startpagina">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span>leer<span class="brand-light">eerst</span></span>
+        </a>
+        <div class="topbar-right">
+          <span class="demo-label"><span></span> INTERACTIEF PROTOTYPE</span>
+          <button class="mode-switch" id="mode-switch" type="button" aria-pressed="false">
+            <span class="mode-icon" aria-hidden="true">↗</span>
+            <span id="mode-switch-label">Kindmodus</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div>
+            <p class="eyebrow">OUDERDASHBOARD <span class="eyebrow-line"></span> THUIS LEREN</p>
+            <h1>Schermtijd die je<br><span>eerst verdient.</span></h1>
+            <p class="intro-copy">Stel een leerdoel in en geef schermtijd vrij na een reeks goede antwoorden.</p>
+          </div>
+          <div class="demo-note">
+            <span class="note-icon" aria-hidden="true">i</span>
+            <p><strong>Alleen een demonstratie</strong><br>Deze website vergrendelt geen iPad-apps.</p>
+          </div>
+        </section>
+
+        <section class="dashboard" id="parent-view" aria-labelledby="settings-heading">
+          <div class="settings-column">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">JOUW REGELS</p>
+                <h2 id="settings-heading">Instellingen</h2>
+              </div>
+              <span class="step-badge">01 <span>/ 02</span></span>
+            </div>
+
+            <div class="panel settings-panel">
+              <label class="field-label" for="school-level">Niveau redactiesommen</label>
+              <div class="select-wrap">
+                <select id="school-level">
+                  <option>Eind groep 6</option>
+                  <option selected>Eind groep 7</option>
+                  <option>Eind groep 8</option>
+                </select>
+                <span aria-hidden="true">⌄</span>
+              </div>
+
+              <div class="setting-row">
+                <div class="range-heading">
+                  <label class="field-label" for="answers-required">Goede antwoorden per ontgrendeling</label>
+                  <output id="answers-output" for="answers-required">3</output>
+                </div>
+                <input id="answers-required" type="range" min="1" max="10" step="1" value="3">
+                <div class="range-ends"><span>1 antwoord</span><span>10 antwoorden</span></div>
+              </div>
+
+              <div class="setting-row">
+                <div class="range-heading">
+                  <label class="field-label" for="reward-minutes">Schermtijd per ontgrendeling</label>
+                  <output id="reward-output" for="reward-minutes">15 <small>min</small></output>
+                </div>
+                <input id="reward-minutes" type="range" min="5" max="60" step="5" value="15">
+                <div class="range-ends"><span>5 min</span><span>60 min</span></div>
+              </div>
+
+              <div class="setting-row last-setting">
+                <div class="range-heading">
+                  <label class="field-label" for="daily-limit">Maximum per dag</label>
+                  <output id="limit-output" for="daily-limit">90 <small>min</small></output>
+                </div>
+                <input id="daily-limit" type="range" min="30" max="240" step="15" value="90">
+                <div class="range-ends"><span>30 min</span><span>240 min</span></div>
+              </div>
+            </div>
+
+            <div class="panel subjects-panel">
+              <div class="subjects-title">
+                <div>
+                <p class="eyebrow">VRAAGBRON</p>
+                <h3>Redactiesommen</h3>
+                </div>
+              <span class="small-muted">Eind groep 6, 7 en 8</span>
+              </div>
+              <div class="source-note">
+              <span class="source-icon" aria-hidden="true">↗</span>
+              <p><strong>Niveau-inspiratie</strong><br>
+                De niveaus sluiten aan bij de eindniveaus van
+                <a href="https://www.redactiesommen.nl/" target="_blank" rel="noopener noreferrer">redactiesommen.nl</a>.
+                De voorbeeldopgaven in dit prototype zijn zelf geschreven.
+              </p>
+              </div>
+            </div>
+
+            <button class="primary-button full-button" id="save-settings" type="button">
+              Bewaar instellingen <span aria-hidden="true">→</span>
+            </button>
+            <p class="save-status" id="save-status" aria-live="polite"></p>
+          </div>
+
+          <aside class="stats-column">
+            <div class="section-heading stats-heading">
+              <div>
+                <p class="eyebrow">VOORTGANG</p>
+                <h2>Goed bezig</h2>
+              </div>
+              <span class="live-dot" title="Wordt lokaal bijgehouden"></span>
+            </div>
+
+            <div class="panel progress-panel">
+              <div class="progress-top">
+                <div>
+                  <p class="card-kicker">VERDIEND VANDAAG</p>
+                  <div class="big-number"><span id="earned-today">0</span><small>min</small></div>
+                </div>
+                <span class="progress-icon" aria-hidden="true">✦</span>
+              </div>
+              <div class="progress-track"><span id="daily-progress"></span></div>
+              <div class="progress-caption"><span id="remaining-today">90 min beschikbaar</span><span id="daily-limit-caption">van 90 min</span></div>
+              <div class="panel-divider"></div>
+              <div class="stat-line"><span><i class="stat-dot green"></i>Goede antwoorden vandaag</span><strong id="answers-today">0</strong></div>
+              <div class="stat-line"><span><i class="stat-dot blue"></i>Deze week</span><strong id="answers-week">0</strong></div>
+            </div>
+
+            <div class="tip-card">
+              <span class="tip-star" aria-hidden="true">✳</span>
+              <div><strong>Kleine stappen tellen op.</strong><p>Een kind kan vandaag maximaal de ingestelde schermtijd verdienen.</p></div>
+            </div>
+
+            <button class="secondary-button full-button" id="try-child-mode" type="button">
+              Probeer de kindmodus <span aria-hidden="true">↗</span>
+            </button>
+          </aside>
+        </section>
+
+        <section class="child-view hidden" id="child-view" aria-labelledby="child-heading">
+          <div class="child-header">
+            <button class="back-button" id="back-to-parent" type="button"><span aria-hidden="true">←</span> Ouderdashboard</button>
+            <span class="child-tag"><span></span> KINDMODUS</span>
+          </div>
+          <div class="child-content">
+            <div class="child-copy">
+              <p class="eyebrow">EERST EVEN LEREN</p>
+              <h2 id="child-heading">Klaar voor<br><span>een uitdaging?</span></h2>
+              <p>Beantwoord <strong id="child-goal">3 vragen</strong> goed om schermtijd te verdienen.</p>
+              <div class="child-earned"><span class="earned-icon" aria-hidden="true">✦</span><div><span>Vandaag verdiend</span><strong><span id="child-earned-today">0</span> <small>min</small></strong></div></div>
+            </div>
+            <div class="quiz-card panel">
+              <div class="quiz-topline"><span id="question-subject">REDACTIESOM</span><span id="question-count">0 / 3</span></div>
+              <div class="question-area">
+                <p class="question-hint" id="question-hint">Los de som op</p>
+                <h3 id="question-text">24 × 15 = ?</h3>
+              </div>
+              <form id="answer-form">
+                <label class="field-label" for="answer-input">Jouw antwoord</label>
+                <div class="answer-row">
+                  <input id="answer-input" type="text" autocomplete="off" placeholder="Typ je antwoord..." required>
+                  <button class="primary-button" type="submit">Controleer <span aria-hidden="true">→</span></button>
+                </div>
+              </form>
+              <p class="answer-feedback" id="answer-feedback" aria-live="polite"></p>
+              <div class="quiz-progress-label"><span>Jouw voortgang</span><span id="quiz-progress-text">0 van 3 goed</span></div>
+              <div class="quiz-progress-track"><span id="quiz-progress"></span></div>
+              <div class="reward-banner hidden" id="reward-banner" role="status">
+                <span class="reward-sparkle" aria-hidden="true">✦</span>
+                <div><strong>Goed gedaan!</strong><p>Je hebt <span id="reward-earned">15</span> minuten schermtijd verdiend.</p></div>
+                <button id="start-time" type="button">Start schermtijd <span aria-hidden="true">→</span></button>
+              </div>
+              <div class="timer-banner hidden" id="timer-banner" role="status">
+                <span class="timer-pulse"></span>
+                <div><strong>Schermtijd loopt</strong><p>Dit is alleen een demonstratietimer.</p></div>
+                <strong class="timer-value" id="timer-value">15:00</strong>
+                <button id="stop-time" type="button" aria-label="Stop demonstratietimer">×</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer><span>LEER EERST <span class="footer-dot">•</span> SCHERMTIJD MET EEN DOEL</span><span>Prototype voor thuisgebruik</span></footer>
+    </div>
+  </body>
+</html>
