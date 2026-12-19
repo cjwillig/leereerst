@@ -26,6 +26,5 @@ jobs:
           -target LeerEerst
           -sdk iphonesimulator
           -configuration Debug
-          -derivedDataPath "$RUNNER_TEMP/DerivedData"
           CODE_SIGNING_ALLOWED=NO
           build
